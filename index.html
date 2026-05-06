@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ONE DAY — A Blog for "Jumped" by Rita Williams-Garcia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C1121F;
+    --yellow: #FFD700;
+    --black: #0D0D0D;
+    --off-white: #F5F0E8;
+    --gray: #2A2A2A;
+    --mid-gray: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--black);
+    color: var(--off-white);
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    background: var(--black);
+    border-bottom: 4px solid var(--red);
+    padding: 60px 40px 40px;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: "JUMPED";
+    position: absolute;
+    top: -10px;
+    right: -20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    color: rgba(193,18,31,0.08);
+    letter-spacing: -10px;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .header-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 10vw, 90px);
+    letter-spacing: 4px;
+    color: var(--off-white);
+    line-height: 0.95;
+  }
+
+  header h1 span {
+    color: var(--red);
+  }
+
+  .header-sub {
+    margin-top: 14px;
+    color: var(--mid-gray);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .header-rule {
+    width: 60px;
+    height: 3px;
+    background: var(--yellow);
+    margin: 20px 0;
+  }
+
+  .header-desc {
+    max-width: 500px;
+    color: #aaa;
+    font-size: 13px;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* TICKER */
+  .ticker-wrap {
+    background: var(--red);
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: var(--yellow);
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* LAYOUT */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ENTRIES */
+  .entries {
+    padding: 50px 40px 50px 0;
+    border-right: 1px solid #222;
+  }
+
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #222;
+  }
+
+  .entry {
+    margin-bottom: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid #1a1a1a;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  .entry:nth-child(1) { animation-delay: 0.1s; }
+  .entry:nth-child(2) { animation-delay: 0.2s; }
+  .entry:nth-child(3) { animation-delay: 0.3s; }
+  .entry:nth-child(4) { animation-delay: 0.4s; }
+  .entry:nth-child(5) { animation-delay: 0.5s; }
+  .entry:nth-child(6) { animation-delay: 0.6s; }
+  .entry:nth-child(7) { animation-delay: 0.7s; }
+  .entry:nth-child(8) { animation-delay: 0.8s; }
+  .entry:nth-child(9) { animation-delay: 0.9s; }
+  .entry:nth-child(10) { animation-delay: 1.0s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .entry-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .entry-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--red);
+    line-height: 1;
+    min-width: 50px;
+  }
+
+  .entry-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .entry-narrator {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: var(--yellow);
+    text-transform: uppercase;
+  }
+
+  .entry-date {
+    font-size: 10px;
+    color: var(--mid-gray);
+    letter-spacing: 2px;
+  }
+
+  .entry h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(24px, 4vw, 36px);
+    letter-spacing: 2px;
+    color: var(--off-white);
+    margin-bottom: 16px;
+    line-height: 1.1;
+    transition: color 0.2s;
+  }
+
+  .entry:hover h2 {
+    color: var(--red);
+  }
+
+  .entry p {
+    color: #bbb;
+    margin-bottom: 14px;
+    max-width: 600px;
+  }
+
+  .entry p:first-of-type::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--red);
+    float: left;
+    line-height: 0.8;
+    margin-right: 8px;
+    margin-top: 6px;
+  }
+
+  .evidence-block {
+    border-left: 3px solid var(--red);
+    padding: 14px 20px;
+    background: rgba(193,18,31,0.06);
+    margin: 20px 0;
+    font-style: italic;
+    color: #999;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+  }
+
+  .evidence-block span {
+    display: block;
+    margin-top: 8px;
+    font-family: 'Space Mono', monospace;
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--mid-gray);
+    text-transform: uppercase;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid;
+    margin-top: 16px;
+    margin-right: 6px;
+  }
+
+  .tag-theme { border-color: var(--yellow); color: var(--yellow); }
+  .tag-char  { border-color: #555; color: #888; }
+  .tag-event { border-color: var(--red); color: var(--red); }
+
+  /* SIDEBAR */
+  .sidebar {
+    padding: 50px 0 50px 40px;
+  }
+
+  .sidebar-block {
+    margin-bottom: 40px;
+  }
+
+  .sidebar-block h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #222;
+  }
+
+  .char-card {
+    background: var(--gray);
+    padding: 16px;
+    margin-bottom: 12px;
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .char-card:hover {
+    border-left-color: var(--red);
+    background: #333;
+  }
+
+  .char-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--off-white);
+  }
+
+  .char-role {
+    font-size: 10px;
+    color: var(--mid-gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .char-desc {
+    font-size: 11px;
+    color: #888;
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+
+  .theme-pill {
+    display: inline-block;
+    background: #1a1a1a;
+    padding: 6px 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin: 4px 4px 0 0;
+    border: 1px solid #333;
+  }
+
+  .about-block {
+    background: var(--red);
+    padding: 20px;
+    color: var(--off-white);
+  }
+
+  .about-block .book-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+  }
+
+  .about-block .book-author {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-top: 2px;
+  }
+
+  .about-block p {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+    opacity: 0.9;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--gray);
+    border-top: 4px solid var(--red);
+    padding: 30px 40px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+  }
+
+  footer span {
+    color: var(--red);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .entries { padding: 30px 0; border-right: none; border-bottom: 1px solid #222; }
+    .sidebar { padding: 30px 0; }
+    header { padding: 40px 20px 30px; }
+    header::before { font-size: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="header-tag">&#9632; Book Blog Project</span>
+  <h1>ONE <span>DAY.</span><br>THREE GIRLS.</h1>
+  <div class="header-rule"></div>
+  <p class="header-sub">A Blog for "Jumped" by Rita Williams-Garcia</p>
+  <p class="header-desc">Everything happens in one school day. This blog follows the voices of Leticia, Dominique, and Trina — and the collision no one stopped.</p>
+</header>
+
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    ONE DAY &nbsp;·&nbsp; THREE GIRLS &nbsp;·&nbsp; LETICIA &nbsp;·&nbsp; DOMINIQUE &nbsp;·&nbsp; TRINA &nbsp;·&nbsp; BYSTANDER &nbsp;·&nbsp; AGGRESSOR &nbsp;·&nbsp; VICTIM &nbsp;·&nbsp; JUMPED &nbsp;·&nbsp; RITA WILLIAMS-GARCIA &nbsp;·&nbsp; MORAL CHOICE &nbsp;·&nbsp; CONSEQUENCES &nbsp;·&nbsp; ONE DAY &nbsp;·&nbsp; THREE GIRLS &nbsp;·&nbsp; LETICIA &nbsp;·&nbsp; DOMINIQUE &nbsp;·&nbsp; TRINA &nbsp;·&nbsp; BYSTANDER &nbsp;·&nbsp; AGGRESSOR &nbsp;·&nbsp; VICTIM &nbsp;·&nbsp; JUMPED &nbsp;·&nbsp; RITA WILLIAMS-GARCIA &nbsp;·&nbsp; MORAL CHOICE &nbsp;·&nbsp; CONSEQUENCES &nbsp;·&nbsp;
+  </div>
+</div>
+
+<div class="main-grid">
+
+  <!-- ENTRIES -->
+  <main class="entries">
+    <div class="section-label">Blog Entries</div>
+
+    <!-- ENTRY 1 -->
+    <article class="entry">
+      <div class="entry-meta">
+        <div class="entry-num">01</div>
+        <div class="entry-info">
+          <div class="entry-narrator">Overview</div>
+          <div class="entry-date">Entry One &nbsp;·&nbsp; Introduction</div>
+        </div>
+      </div>
+      <h2>One Day That Changes Everything</h2>
+      <p>Rita Williams-Garcia's <em>Jumped</em> is a novel that unfolds entirely within a single school day. Three girls — Leticia, Dominique, and Trina — move through the same hallways, but their paths are about to collide in the most violent and irreversible way. From the very first pages, there is a sense of dread building like pressure in a closed room.</p>
+      <p>What makes this book unforgettable is its structure. We get three distinct narrators, three completely different inner worlds, and yet they are all hurtling toward the same moment. I kept thinking: someone could stop this. Will anyone?</p>
+      <div class="evidence-block">
+        "Dominique had decided. Trina was going to get jumped after school. It was that simple."
+        <span>— Rita Williams-Garcia, Jumped</span>
+      </div>
+      <span class="tag tag-theme">Theme: Fate</span>
+      <span class="tag tag-event">Plot Setup</span>
+    </article>
+
+    <!-- ENTRY 2 -->
+    <article class="entry">
+      <div class="entry-meta">
+        <div class="entry-num">02</div>
+        <div class="entry-info">
+          <div class="entry-narrator">Character: Leticia</div>
+          <div class="entry-date">Entry Two &nbsp;·&nbsp; The Bystander</div>
+        </div>
+      </div>
+      <h2>Leticia: The Girl Who Knew</h2>
+      <p>Leticia is the character I found most complicated — and most uncomfortable to read. She is funny, self-obsessed, and completely absorbed in her own social world: her art, her friend group, her crush. She is also the one who overhears Dominique's plans for Trina.</p>
+      <p>And she does nothing. Not because she doesn't care, but because she convinces herself it's not her problem. She tells herself Trina probably did something to deserve it. She tells herself it will work out. Leticia is not evil — she's ordinary. And that ordinariness is what makes her so disturbing.</p>
+      <div class="evidence-block">
+        She heard it, processed it, and kept walking. That detail haunts the whole novel.
+        <span>— Reflection on Leticia's character</span>
+      </div>
+      <span class="tag tag-char">Leticia</span>
+      <span class="tag tag-theme">Bystander Effect</span>
+    </article>
+
+    <!-- ENTRY 3 -->
+    <article class="entry">
+      <div class="entry-meta">
+        <div class="entry-num">03</div>
+        <div class="entry-info">
+          <div class="entry-narrator">Character: Dominique</div>
+          <div class="entry-date">Entry Three &nbsp;·&nbsp; The Aggressor</div>
+        </div>
+      </div>
+      <h2>Dominique: Rage With No Target</h2>
+      <p>Dominique is terrifying not because she is a monster, but because her anger feels real. She is a powerful athlete who feels overlooked, disrespected, and dismissed — by teachers, by the system, maybe by life itself. Her rage needs somewhere to go, and Trina becomes the unlucky outlet for it.</p>
+      <p>Rita Williams-Garcia doesn't make Dominique cartoonishly evil. She gives her a perspective, a voice, a logic — even if that logic is deeply broken. We understand how she got here, even as we watch in horror.</p>
+      <div class="evidence-block">
+        Dominique's conviction that she was disrespected drives every decision she makes on this day.
+        <span>— Reflection on Dominique's arc</span>
+      </div>
+      <span class="tag tag-char">Dominique</span>
+      <span class="tag tag-theme">Power & Anger</span>
+    </article>
+
+    <!-- ENTRY 4 -->
+    <article class="entry">
+      <div class="entry-meta">
+        <div class="entry-num">04</div>
+        <div class="entry-info">
+          <div class="entry-narrator">Character: Trina</div>
+          <div class="entry-date">Entry Four &nbsp;·&nbsp; The Victim</div>
+        </div>
+      </div>
+      <h2>Trina: Completely Unaware</h2>
+      <p>Reading Trina's chapters is an exercise in slow-motion dread. She is completely oblivious to the danger she is in. She is thinking about her boyfriend, her looks, what to wear, normal teenage things. She has no idea that at 3PM her whole world is about to shatter.</p>
+      <p>Williams-Garcia uses Trina's chapters to show how random and unfair the violence is. Trina didn't really do anything. She looked at Dominique the wrong way — or maybe she didn't even do that. The injustice of it is the point.</p>
+      <span class="tag tag-char">Trina</span>
+      <span class="tag tag-theme">Innocence & Injustice</span>
+      <span class="tag tag-event">Key Character</span>
+    </article>
+
+    <!-- ENTRY 5 -->
+    <article class="entry">
+      <div class="entry-meta">
+        <div class="entry-num">05</div>
+        <div class="entry-info">
+          <div class="entry-narrator">Theme Analysis</div>
+          <div class="entry-date">Entry Five &nbsp;·&nbsp; Deep Dive</div>
+        </div>
+      </div>
+      <h2>The Moral Weight of Doing Nothing</h2>
+      <p>The central theme of <em>Jumped</em> isn't really violence — it's complicity. It's about what it means to know something terrible is going to happen and choose to stay out of it. Leticia has multiple moments where she could intervene. She could tell a teacher. She could warn Trina. She does neither.</p>
+      <p>Williams-Garcia forces the reader to ask: what would I do? It's easy to judge Leticia from the outside. But inside her chapters, surrounded by her rationalizations, her excuses feel disturbingly familiar. The book is a mirror, and not everyone will like what they see.</p>
+      <div class="evidence-block">
+        The novel asks whether silence in the face of harm makes you guilty too — and refuses to give an easy answer.
+        <span>— Theme: Moral Responsibility</span>
+      </div>
+      <span class="tag tag-theme">Moral Responsibility</span>
+      <span class="tag tag-theme">Complicity</span>
+    </article>
+
+    <!-- ENTRY 6 -->
+    <article class="entry">
+      <div class="entry-meta">
+        <div class="entry-num">06</div>
+        <div class="entry-info">
+          <div class="entry-narrator">Craft Analysis</div>
+          <div class="entry-date">Entry Six &nbsp;·&nbsp; Writing Style</div>
+        </div>
+      </div>
+      <h2>Three Voices, One Story: Williams-Garcia's Structure</h2>
+      <p>One of the most impressive things about <em>Jumped</em> is how distinct the three narrators feel. Leticia's voice is sharp, funny, and self-aware in a self-serving way. Dominique's is blunt and simmering with heat. Trina's is breezy and distracted. Reading them back-to-back creates an almost unbearable tension.</p>
+      <p>Williams-Garcia's decision to keep the whole story within a single day is a masterstroke of pacing. Every minute matters. Every class period ticks the clock closer to 3PM. The structure is the story.</p>
+      <span class="tag tag-theme">Narrative Structure</span>
+      <span class="tag tag-theme">Author's Craft</span>
+    </article>
+
+    <!-- ENTRY 7 -->
+    <article class="entry">
+      <div class="entry-meta">
+        <div class="entry-num">07</div>
+        <div class="entry-info">
+          <div class="entry-narrator">Connection to Real Life</div>
+          <div class="entry-date">Entry Seven &nbsp;·&nbsp; Real-World Themes</div>
+        </div>
+      </div>
+      <h2>Why This Book Still Matters</h2>
+      <p><em>Jumped</em> was published in 2009 but the situations it depicts haven't gone away. School violence, bullying, and bystander culture are still very real issues. What this novel does that news reports can't is put you inside the heads of all three people involved — not just the victim.</p>
+      <p>Understanding how someone like Dominique ends up in that moment, or how someone like Leticia justifies inaction, is actually more valuable than simply condemning the outcome. You can't fix what you don't understand.</p>
+      <div class="evidence-block">
+        Real change requires understanding how ordinary people end up in terrible situations — not just punishing them after.
+        <span>— Personal Reflection</span>
+      </div>
+      <span class="tag tag-theme">Relevance</span>
+      <span class="tag tag-event">Social Commentary</span>
+    </article>
+
+    <!-- ENTRY 8 -->
+    <article class="entry">
+      <div class="entry-meta">
+        <div class="entry-num">08</div>
+        <div class="entry-info">
+          <div class="entry-narrator">Close Reading</div>
+          <div class="entry-date">Entry Eight &nbsp;·&nbsp; Text Evidence</div>
+        </div>
+      </div>
+      <h2>The Moment Leticia Walks Away</h2>
+      <p>There is a pivotal scene where Leticia is close enough to intervene — she has the information, she has the chance, and she consciously chooses her own social comfort over Trina's safety. Williams-Garcia writes this moment without flinching or softening it. Leticia knows what she's choosing.</p>
+      <p>This is where the novel becomes more than a story about a fight at school. It becomes a story about how selfishness operates at a quiet, everyday level — not in dramatic villains but in ordinary people protecting their own peace.</p>
+      <div class="evidence-block">
+        Leticia's internal reasoning in these moments is painfully relatable, which makes it so much worse.
+        <span>— Close Reading: Leticia's Arc</span>
+      </div>
+      <span class="tag tag-char">Leticia</span>
+      <span class="tag tag-event">Key Scene</span>
+    </article>
+
+    <!-- ENTRY 9 -->
+    <article class="entry">
+      <div class="entry-meta">
+        <div class="entry-num">09</div>
+        <div class="entry-info">
+          <div class="entry-narrator">Ending Reflection</div>
+          <div class="entry-date">Entry Nine &nbsp;·&nbsp; The Ending</div>
+        </div>
+      </div>
+      <h2>The Ending That Refuses to Comfort You</h2>
+      <p>The ending of <em>Jumped</em> is devastating in its bluntness. The jump happens. Trina is hurt. And Leticia's life... continues. That's the most chilling part — nothing is resolved, no one is redeemed. Williams-Garcia refuses to give the reader the comfort of a lesson learned or a character transformed.</p>
+      <p>Instead she leaves us with the reality: most bystanders don't change. Most aggressors don't get caught. The world doesn't always hand out consequences that match the crime. The book ends, but the questions stay with you.</p>
+      <span class="tag tag-theme">Resolution</span>
+      <span class="tag tag-theme">Moral Ambiguity</span>
+    </article>
+
+    <!-- ENTRY 10 -->
+    <article class="entry">
+      <div class="entry-meta">
+        <div class="entry-num">10</div>
+        <div class="entry-info">
+          <div class="entry-narrator">Final Review</div>
+          <div class="entry-date">Entry Ten &nbsp;·&nbsp; Overall Reflection</div>
+        </div>
+      </div>
+      <h2>My Final Thoughts: A Book That Demands Something of You</h2>
+      <p><em>Jumped</em> is not a comfortable read. It's not meant to be. Rita Williams-Garcia wrote a book that implicates the reader — if you've ever been a bystander, if you've ever rationalized inaction, this story is about you too. That's what great literature does: it holds a mirror up and dares you to keep looking.</p>
+      <p>The three narrators are brilliantly constructed, the single-day structure creates relentless tension, and the moral questions it raises don't disappear when you close the cover. I would recommend this book to anyone willing to be challenged. Just don't expect it to let you off easy — because it won't.</p>
+      <div class="evidence-block">
+        The best books don't just tell a story — they make you examine your own choices. Jumped does exactly that.
+        <span>— Final Reflection</span>
+      </div>
+      <span class="tag tag-theme">Highly Recommended</span>
+      <span class="tag tag-event">Final Review</span>
+    </article>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-block">
+      <div class="about-block">
+        <div class="book-title">JUMPED</div>
+        <div class="book-author">by Rita Williams-Garcia &nbsp;·&nbsp; 2009</div>
+        <p>A novel set in a single school day, told through three alternating voices. A bystander, an aggressor, a victim — all on a collision course.</p>
+      </div>
+    </div>
+
+    <div class="sidebar-block">
+      <h3>Characters</h3>
+      <div class="char-card">
+        <div class="char-name">LETICIA</div>
+        <div class="char-role">The Bystander</div>
+        <p class="char-desc">Self-focused and funny, Leticia knows what's coming but chooses comfort over action. The book's most morally complex character.</p>
+      </div>
+      <div class="char-card">
+        <div class="char-name">DOMINIQUE</div>
+        <div class="char-role">The Aggressor</div>
+        <p class="char-desc">A powerful athlete fueled by anger and perceived disrespect. Not a monster — a person who made devastating choices.</p>
+      </div>
+      <div class="char-card">
+        <div class="char-name">TRINA</div>
+        <div class="char-role">The Victim</div>
+        <p class="char-desc">Blissfully unaware of the danger coming her way. Her chapters are the most heartbreaking to read.</p>
+      </div>
+    </div>
+
+    <div class="sidebar-block">
+      <h3>Key Themes</h3>
+      <span class="theme-pill">Bystander Culture</span>
+      <span class="theme-pill">Moral Responsibility</span>
+      <span class="theme-pill">Teen Violence</span>
+      <span class="theme-pill">Identity</span>
+      <span class="theme-pill">Complicity</span>
+      <span class="theme-pill">Consequences</span>
+      <span class="theme-pill">Power Dynamics</span>
+      <span class="theme-pill">Injustice</span>
+    </div>
+
+    <div class="sidebar-block">
+      <h3>About the Author</h3>
+      <p style="font-size:12px; color:#999; line-height:1.7;">Rita Williams-Garcia is an award-winning author known for her authentic portrayals of Black teen life. <em>Jumped</em> was a National Book Award finalist. Her work centers on voice, community, and moral complexity.</p>
+    </div>
+
+  </aside>
+
+</div>
+
+<footer>
+  <span>JUMPED</span> &nbsp;·&nbsp; Rita Williams-Garcia &nbsp;·&nbsp; Book Blog Project &nbsp;·&nbsp; 10 Entries Complete
+</footer>
+
+</body>
+</html>
